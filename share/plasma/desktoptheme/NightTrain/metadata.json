@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Carriage green, brass trim and lamplight",
+        "EnabledByDefault": true,
+        "Id": "NightTrain",
+        "License": "MIT",
+        "Name": "Night Train",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    },
+    "X-Plasma-API": "5.0"
+}

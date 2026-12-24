@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "KWin/Aurorae",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "",
+        "Description": "Carriage green, brass trim and lamplight",
+        "EnabledByDefault": true,
+        "Id": "NightTrain",
+        "License": "MIT",
+        "Name": "Night Train",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    }
+}

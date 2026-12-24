@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Id": "NightTrain",
+        "License": "MIT",
+        "Name": "Night Train"
+    }
+}
