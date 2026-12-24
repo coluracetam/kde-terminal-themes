@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Id": "BlockParty",
+        "License": "MIT",
+        "Name": "Block Party"
+    }
+}

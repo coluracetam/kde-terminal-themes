@@ -12,6 +12,12 @@ Dark themes for the whole KDE Plasma desktop, each with its own colors, shapes a
 
 <!-- Adding a theme? Give it a heading, a line about it and its picture, like the ones here. -->
 
+### Block Party
+
+Loud flat colors on plum, with thick outlines and hard shadows.
+
+![Block Party: a text editor and a terminal over a wallpaper of a street party with colored houses, flags and a food truck](previews/BlockParty/fullscreenpreview.jpg)
+
 ## What's in each theme
 
 | Part | What it does |

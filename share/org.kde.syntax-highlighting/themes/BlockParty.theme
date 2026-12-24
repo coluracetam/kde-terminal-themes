@@ -1,0 +1,173 @@
+{
+    "metadata": {
+        "copyright": [
+            "SPDX-FileCopyrightText: coluracetam"
+        ],
+        "license": "SPDX-License-Identifier: MIT",
+        "name": "Block Party",
+        "revision": 1
+    },
+    "editor-colors": {
+        "BackgroundColor": "#1d1528",
+        "CodeFolding": "#46372c",
+        "BracketMatching": "#65512f",
+        "CurrentLine": "#2f2340",
+        "IconBorder": "#251b33",
+        "IndentationLine": "#41332c",
+        "LineNumbers": "#8f8195",
+        "CurrentLineNumber": "#fff1d0",
+        "MarkBookmark": "#5fdcd2",
+        "MarkBreakpointActive": "#ff93ad",
+        "MarkBreakpointReached": "#ffb35c",
+        "MarkBreakpointDisabled": "#ffa07a",
+        "MarkExecution": "#c0afc4",
+        "MarkWarning": "#ffb35c",
+        "MarkError": "#ff93ad",
+        "ModifiedLines": "#ffb35c",
+        "SavedLines": "#9be15d",
+        "ReplaceHighlight": "#77475d",
+        "SearchHighlight": "#73513c",
+        "Separator": "#4f3f2d",
+        "SpellChecking": "#ff93ad",
+        "TabMarker": "#4f3f2d",
+        "TemplateBackground": "#251b33",
+        "TemplatePlaceholder": "#3a2c4e",
+        "TemplateFocusedPlaceholder": "#4a3b2d",
+        "TemplateReadOnlyPlaceholder": "#2f2340",
+        "TextSelection": "#614e2f",
+        "WordWrapMarker": "#4f3f2d"
+    },
+    "text-styles": {
+        "Normal": {
+            "text-color": "#fff1d0",
+            "selected-text-color": "#fff7e5"
+        },
+        "Keyword": {
+            "text-color": "#ffd23f",
+            "selected-text-color": "#ffe695",
+            "bold": true
+        },
+        "Function": {
+            "text-color": "#ffb3cd",
+            "selected-text-color": "#ffd5e4"
+        },
+        "Variable": {
+            "text-color": "#fff1d0",
+            "selected-text-color": "#fff7e5"
+        },
+        "ControlFlow": {
+            "text-color": "#ffd23f",
+            "selected-text-color": "#ffe695",
+            "bold": true
+        },
+        "Operator": {
+            "text-color": "#d9c8bd",
+            "selected-text-color": "#eae1db"
+        },
+        "BuiltIn": {
+            "text-color": "#5fdcd2",
+            "selected-text-color": "#a7ece6"
+        },
+        "Extension": {
+            "text-color": "#5fdcd2",
+            "selected-text-color": "#a7ece6"
+        },
+        "Preprocessor": {
+            "text-color": "#ffa07a",
+            "selected-text-color": "#ffcbb6"
+        },
+        "Attribute": {
+            "text-color": "#5fdcd2",
+            "selected-text-color": "#a7ece6"
+        },
+        "Char": {
+            "text-color": "#ffb35c",
+            "selected-text-color": "#ffd5a5"
+        },
+        "SpecialChar": {
+            "text-color": "#ffa07a",
+            "selected-text-color": "#ffcbb6"
+        },
+        "String": {
+            "text-color": "#ffb35c",
+            "selected-text-color": "#ffd5a5"
+        },
+        "VerbatimString": {
+            "text-color": "#ffb35c",
+            "selected-text-color": "#ffd5a5"
+        },
+        "SpecialString": {
+            "text-color": "#ffa07a",
+            "selected-text-color": "#ffcbb6"
+        },
+        "Import": {
+            "text-color": "#ffd23f",
+            "selected-text-color": "#ffe695"
+        },
+        "DataType": {
+            "text-color": "#5fdcd2",
+            "selected-text-color": "#a7ece6"
+        },
+        "DecVal": {
+            "text-color": "#ffa07a",
+            "selected-text-color": "#ffcbb6"
+        },
+        "BaseN": {
+            "text-color": "#ffa07a",
+            "selected-text-color": "#ffcbb6"
+        },
+        "Float": {
+            "text-color": "#ffa07a",
+            "selected-text-color": "#ffcbb6"
+        },
+        "Constant": {
+            "text-color": "#ffa07a",
+            "selected-text-color": "#ffcbb6",
+            "bold": true
+        },
+        "Comment": {
+            "text-color": "#c0afc4",
+            "selected-text-color": "#dcd3df",
+            "italic": true
+        },
+        "Documentation": {
+            "text-color": "#c0afc4",
+            "selected-text-color": "#dcd3df"
+        },
+        "Annotation": {
+            "text-color": "#d9c8bd",
+            "selected-text-color": "#eae1db"
+        },
+        "CommentVar": {
+            "text-color": "#d9c8bd",
+            "selected-text-color": "#eae1db"
+        },
+        "RegionMarker": {
+            "text-color": "#5fdcd2",
+            "selected-text-color": "#a7ece6",
+            "background-color": "#2f2340"
+        },
+        "Information": {
+            "text-color": "#ffb35c",
+            "selected-text-color": "#ffd5a5"
+        },
+        "Warning": {
+            "text-color": "#ffb35c",
+            "selected-text-color": "#ffd5a5"
+        },
+        "Alert": {
+            "text-color": "#ff93ad",
+            "selected-text-color": "#ffc4d2",
+            "bold": true
+        },
+        "Others": {
+            "text-color": "#d9c8bd",
+            "selected-text-color": "#eae1db"
+        },
+        "Error": {
+            "text-color": "#ff93ad",
+            "selected-text-color": "#ffc4d2",
+            "underline": true
+        }
+    }
+}

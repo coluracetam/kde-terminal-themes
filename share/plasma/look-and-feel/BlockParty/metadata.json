@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "Global Themes",
+        "Description": "Loud flat colors on plum, with thick outlines and hard shadows",
+        "EnabledByDefault": true,
+        "Id": "BlockParty",
+        "License": "MIT",
+        "Name": "Block Party",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    }
+}
