@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "Global Themes",
+        "Description": "Night sky blue, monospaced",
+        "EnabledByDefault": true,
+        "Id": "BlueTerminal",
+        "License": "MIT",
+        "Name": "Blue Terminal",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    }
+}

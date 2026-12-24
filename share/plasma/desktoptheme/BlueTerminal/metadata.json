@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Night sky blue, square and thinly lined",
+        "EnabledByDefault": true,
+        "Id": "BlueTerminal",
+        "License": "MIT",
+        "Name": "Blue Terminal",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    },
+    "X-Plasma-API": "5.0"
+}

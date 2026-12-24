@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Id": "BlueTerminal",
+        "License": "MIT",
+        "Name": "Blue Terminal"
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "Global Themes",
+        "Description": "Phosphor green, monospaced",
+        "EnabledByDefault": true,
+        "Id": "GreenTerminal",
+        "License": "MIT",
+        "Name": "Green Terminal",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    }
+}
