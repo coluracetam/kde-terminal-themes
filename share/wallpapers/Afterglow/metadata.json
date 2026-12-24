@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Id": "Afterglow",
+        "License": "MIT",
+        "Name": "Afterglow"
+    }
+}

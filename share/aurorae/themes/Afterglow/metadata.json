@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "KWin/Aurorae",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "",
+        "Description": "Dark plum glass with a lit rim, round buttons on the left and a bloom of evening light",
+        "EnabledByDefault": true,
+        "Id": "Afterglow",
+        "License": "MIT",
+        "Name": "Afterglow",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    }
+}
