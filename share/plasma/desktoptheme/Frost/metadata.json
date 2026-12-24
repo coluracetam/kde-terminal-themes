@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Frosted panes with round corners, in cool gray-blue",
+        "EnabledByDefault": true,
+        "Id": "Frost",
+        "License": "MIT",
+        "Name": "Frost",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    },
+    "X-Plasma-API": "5.0"
+}

@@ -6,6 +6,12 @@ Dark themes for the whole KDE Plasma desktop, each with its own colors, shapes a
 
 ![Green Terminal: a text editor and a terminal over a wallpaper of a moon and hills drawn in green characters](previews/GreenTerminal/fullscreenpreview.jpg)
 
+### Frost
+
+Cool gray-blue with round corners. The panel and popups are see-through and blur what is behind them.
+
+![Frost: a text editor and a terminal over a wallpaper of broken ice, mountains and northern lights](previews/Frost/fullscreenpreview.jpg)
+
 ### Blue Terminal
 
 ![Blue Terminal: the same desktop in blue, with a crescent moon and more stars](previews/BlueTerminal/fullscreenpreview.jpg)
