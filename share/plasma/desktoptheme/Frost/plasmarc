@@ -1,0 +1,11 @@
+[Wallpaper]
+defaultWallpaperTheme=Frost
+defaultFileSuffix=.jpg
+defaultWidth=3840
+defaultHeight=2160
+
+[AdaptiveTransparency]
+enabled=true
+
+[BlurBehindEffect]
+enabled=true
