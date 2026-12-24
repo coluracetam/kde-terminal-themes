@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Id": "MissionControl",
+        "License": "MIT",
+        "Name": "Mission Control"
+    }
+}

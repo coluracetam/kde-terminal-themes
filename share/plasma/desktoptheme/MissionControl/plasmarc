@@ -1,0 +1,8 @@
+[Wallpaper]
+defaultWallpaperTheme=MissionControl
+defaultFileSuffix=.jpg
+defaultWidth=3840
+defaultHeight=2160
+
+[AdaptiveTransparency]
+enabled=false
