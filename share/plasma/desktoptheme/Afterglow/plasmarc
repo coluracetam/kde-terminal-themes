@@ -1,0 +1,17 @@
+[Wallpaper]
+defaultWallpaperTheme=Afterglow
+defaultFileSuffix=.jpg
+defaultWidth=3840
+defaultHeight=2160
+
+[AdaptiveTransparency]
+enabled=true
+
+[BlurBehindEffect]
+enabled=true
+
+[ContrastEffect]
+enabled=true
+contrast=1.0
+intensity=0.65
+saturation=1.9

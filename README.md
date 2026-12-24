@@ -20,6 +20,12 @@ Carriage green with brass trim, serif window titles and warm lamplight around th
 
 ![Green Terminal: a text editor and a terminal over a wallpaper of a moon and hills drawn in green characters](previews/GreenTerminal/fullscreenpreview.jpg)
 
+### Afterglow
+
+Dark plum glass inspired by macOS, with a lit rim, round buttons and rings of evening light. The panel and popups are see-through. With a [menu bar and dock](#menu-bar-and-dock).
+
+![Afterglow: a text editor and a terminal between a menu bar and a dock, over nested rings of glass from violet through coral to gold](previews/Afterglow/fullscreenpreview.jpg)
+
 ### Frost
 
 Cool gray-blue with round corners. The panel and popups are see-through and blur what is behind them.
