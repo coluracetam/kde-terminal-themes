@@ -22,6 +22,12 @@ Cool gray-blue with round corners. The panel and popups are see-through and blur
 
 ![Blue Terminal: the same desktop in blue, with a crescent moon and more stars](previews/BlueTerminal/fullscreenpreview.jpg)
 
+### Mission Control
+
+Charcoal with cut corners, amber lamps and cyan readouts, like the consoles in a control room.
+
+![Mission Control: a text editor and a terminal beside a planet drawn in amber dots, with orbits and a scale around it](previews/MissionControl/fullscreenpreview.jpg)
+
 <!-- Adding a theme? Give it a heading, a line about it and its picture, like the ones here. -->
 
 ## What's in each theme
