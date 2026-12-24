@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
-"""Builds the Green Terminal and Blue Terminal KDE Plasma themes, one design in two palettes.
+"""Builds the KDE Plasma themes: Green Terminal and Blue Terminal from here, the others from themes/.
 
-The palettes are the `terminal` and `night-sky` entries of coluracetam/dark-themes
+The two terminal palettes are the `terminal` and `night-sky` entries of coluracetam/dark-themes
 (hooks/themes.ts), with surfaces at that mod's default `darker` depth (hooks/depth.ts).
+
+A file in themes/ has a THEME like the entries below, with a SHAPE for its frames, and a
+wallpaper(k, width, height) that returns an SVG. `k` holds everything in this module.
 
 Usage: python3 build.py            writes ./share, laid out like ~/.local/share
 """
 import json
 import math
+import multiprocessing
 import random
+import runpy
 import shutil
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
+
+import shapes
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "share"
@@ -56,6 +64,21 @@ THEMES = [
 ]
 
 
+for file in sorted((HERE / "themes").glob("*.py")):
+    module = runpy.run_path(str(file))
+    THEMES.append(module["THEME"] | {"wallpaper": module["wallpaper"]})
+
+# What a theme gets if it doesn't say otherwise: the terminal look.
+DEFAULTS = {
+    "FONT": MONO, "TITLE_FONT": MONO, "TITLE_WEIGHT": 400, "ALIGN": "Center",
+    "ABOUT": "", "SHAPE": None, "PICTURE": "png",
+    "BAR_FILL": "PANEL", "BAR_INK": "TEXT", "BAR_FILL_DIM": "CARD", "BAR_INK_DIM": "MUTED",
+    # Window frame, in pixels: room for the shadow, the title and the space around it, and the borders.
+    # At its normal border size KWin makes SIDE and FOOT at least 4 and at most 6.
+    "PAD": 22, "TITLE": 20, "EDGE_Y": 4, "EDGE_X": 6, "BUTTON": 18, "GAP": 4, "SIDE": 1, "FOOT": 1,
+}
+
+
 def rgb(hex_):
     return tuple(int(hex_[i:i + 2], 16) for i in (1, 3, 5))
 
@@ -74,20 +97,23 @@ def csv(hex_):
 
 def use(theme):
     """Makes one theme's values the module's own; everything below reads them from there."""
-    values = {key: value for key, value in theme.items() if key.isupper()}
+    values = DEFAULTS | {key: value for key, value in theme.items() if key.isupper()}
     page, card, panel, menu = theme.get("darker") or (
         to_hex(c * k for c in rgb(s)) for s, k in zip(theme["surfaces"], KEPT))
     values |= {
         "PAGE": page, "CARD": card, "PANEL": panel, "MENU": menu,
         "LINE": mix(page, theme["ACCENT"], 0.5),        # frame around the active window and popups
         "LINE_DIM": mix(page, theme["ACCENT"], 0.22),   # frame around everything else
+        "BAR": values["TITLE"] + 2 * values["EDGE_Y"],
     }
+    for key in ("BAR_FILL", "BAR_INK", "BAR_FILL_DIM", "BAR_INK_DIM"):
+        values[key] = values.get(values[key], values[key])
     globals().update(values)
 
 
-def font(size):
+def font(size, family=MONO, weight=400):
     """Qt 6's full form; with fewer fields Qt reads 400 on its old scale and sets everything bold."""
-    return f"{MONO},{size},-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    return f"{family},{size},-1,5,{weight},0,0,0,0,0,0,0,0,0,0,1"
 
 
 def write(path, text):
@@ -178,8 +204,8 @@ def color_scheme():
     lines += [
         "[General]", f"ColorScheme={ID}", f"Name={NAME}", "shadeSortColumn=true", "",
         "[KDE]", "contrast=4", "",
-        "[WM]", f"activeBackground={csv(PANEL)}", f"activeBlend={csv(TEXT)}", f"activeForeground={csv(TEXT)}",
-        f"inactiveBackground={csv(CARD)}", f"inactiveBlend={csv(MUTED)}", f"inactiveForeground={csv(MUTED)}", "",
+        "[WM]", f"activeBackground={csv(BAR_FILL)}", f"activeBlend={csv(BAR_INK)}", f"activeForeground={csv(BAR_INK)}",
+        f"inactiveBackground={csv(BAR_FILL_DIM)}", f"inactiveBlend={csv(BAR_INK_DIM)}", f"inactiveForeground={csv(BAR_INK_DIM)}", "",
     ]
     write(f"color-schemes/{ID}.colors", "\n".join(lines))
 
@@ -284,6 +310,70 @@ def plasma_frame(margin, shadow=14, shadow_strength=0.55, inset=0):
             f'<defs>{stylesheet()}{gradients("dark", "#000000", shadow_strength, s)}</defs>{"".join(parts)}</svg>\n')
 
 
+def paint(color, opacity=1):
+    """A theme's color by name. The names Plasma knows follow the color scheme in use."""
+    known = {"CARD": "Background", "ACCENT": "Highlight", "TEXT": "Text"}.get(color)
+    if known:
+        return f'class="ColorScheme-{known}" style="fill:currentColor;fill-opacity:{opacity:g}"'
+    return f'fill="{globals().get(color, color)}" fill-opacity="{opacity:g}"'
+
+
+def corners_of(corner):
+    """One corner for all four, or one for each."""
+    return corner if isinstance(corner, dict) else dict.fromkeys(shapes.CORNERS, corner)
+
+
+def brackets(name, paint_):
+    """Lines that a theme draws at the corners only, and how far they run along the sides."""
+    size, lines = SHAPE.get("bracket", (0, []))
+    return size, [(near, far, paint_(color, opacity)) for near, far, color, opacity in lines] if name in shapes.CORNERS else []
+
+
+def shaped_frame(margin, solid=False):
+    """A popup or panel drawn from the theme's SHAPE."""
+    corners = corners_of(SHAPE["corner"])
+    lines = [(near, far, paint(color, opacity)) for near, far, color, opacity in SHAPE["popup"]]
+    b, m = max([size for _, size in corners.values()] + [far for _, far, *_ in lines] + [6, brackets("", paint)[0]]), 32
+    parts = []
+
+    def nine(prefix, x, y, edge, draw):
+        for name in ("topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright"):
+            w, h = (edge if "left" in name or "right" in name else m), (edge if "top" in name or "bottom" in name else m)
+            at = (0 if "left" in name else edge + m if "right" in name else edge, 0 if "top" in name else edge + m if "bottom" in name else edge)
+            parts.append(group(prefix + name, x + at[0], y + at[1], rect(0, 0, w, h, CLEAR) + draw(name, w, h)))
+
+    face = paint("CARD", 1 if solid else SHAPE.get("opacity", 1))
+    nine("", 0, 0, b, lambda name, w, h: shapes.tile(name, corners, w, h, face, lines + brackets(name, paint)[1]))
+    nine("mask-", 100, 0, b, lambda name, w, h: shapes.tile(name, corners, w, h, 'fill="#000"', []))
+
+    how, s, *more = SHAPE["popup_shadow"]
+    if how == "soft":
+        curve = max(size for _, size in corners.values())
+        defs = shapes.falloff("dark", "#000000", more[0], s, curve, SHAPE.get("opacity", 1) < 1)
+        side, corner = s, s + curve
+        draw = lambda name, w, h: rect(0, 0, w, h, f'fill="url(#dark-{name})"') if name != "center" else ""
+    else:
+        # Long tiles, because KWin blurs the ends of one it stretches, and more so the shorter it is.
+        defs, side, corner, ink, m = "", s, 2 * s, paint(more[0]), 512
+        draw = lambda name, w, h: {
+            "right": lambda: rect(0, 0, s, h, ink), "bottom": lambda: rect(0, 0, w, s, ink),
+            "bottomright": lambda: rect(s, 0, s, 2 * s, ink) + rect(0, s, s, s, ink),
+        }.get(name, str)()
+    left, x, y = 700, 700, 0
+    for name, w, h in (("topleft", corner, corner), ("top", m, side), ("topright", corner, corner), ("left", side, m), ("center", m, m),
+                       ("right", side, m), ("bottomleft", corner, corner), ("bottom", m, side), ("bottomright", corner, corner)):
+        parts.append(group(f"shadow-{name}", x, y, rect(0, 0, w, h, CLEAR) + draw(name, w, h)))
+        x, y = (left, y + corner + m) if name in ("topright", "right") else (x + corner + m, y)
+
+    for at, end in enumerate(("top", "bottom", "left", "right")):
+        size = lambda length: (4, length) if at < 2 else (length, 4)
+        for column, (name, length) in enumerate((("hint-{}-margin", margin), ("hint-{}-inset", 1e-8), ("shadow-hint-{}-margin", s), ("shadow-hint-{}-inset", s),
+                                                 ("thick-hint-{}-margin", margin + 4))):
+            parts.append(rect(400 + column * 40, at * 40, *size(length), CLEAR, id=name.format(end)))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600">'
+            f'<defs>{stylesheet()}{defs}</defs>{"".join(parts)}</svg>\n')
+
+
 def panel_frame():
     """The panel also names the wider margins Plasma uses for a thick bar."""
     thick = "".join([
@@ -295,8 +385,16 @@ def panel_frame():
 
 def plasma_style():
     base = f"plasma/desktoptheme/{ID}"
-    write_json(f"{base}/metadata.json", plugin("Plasma/Theme", f"{HUE}, square and thinly lined", "Plasma Theme", **{"X-Plasma-API": "5.0"}))
-    write(f"{base}/plasmarc", f"[Wallpaper]\ndefaultWallpaperTheme={ID}\ndefaultFileSuffix=.png\ndefaultWidth=3840\ndefaultHeight=2160\n\n[AdaptiveTransparency]\nenabled=false\n")
+    clear = bool(SHAPE) and SHAPE.get("opacity", 1) < 1
+    write_json(f"{base}/metadata.json", plugin("Plasma/Theme", ABOUT or f"{HUE}, square and thinly lined", "Plasma Theme", **{"X-Plasma-API": "5.0"}))
+    write(f"{base}/plasmarc", f"[Wallpaper]\ndefaultWallpaperTheme={ID}\ndefaultFileSuffix=.{PICTURE}\ndefaultWidth=3840\ndefaultHeight=2160\n\n[AdaptiveTransparency]\nenabled={str(clear).lower()}\n"
+          + ("\n[BlurBehindEffect]\nenabled=true\n" if clear else ""))
+    if SHAPE:
+        # `opaque/` is for a desktop without compositing.
+        for where in ("", "solid/", *(["opaque/"] if clear else [])):
+            for name, margin in (("dialogs/background", 6), ("widgets/tooltip", 6), ("widgets/background", 10), ("widgets/panel-background", 4)):
+                write(f"{base}/{where}{name}.svg", shaped_frame(margin + SHAPE.get("margin", 0), solid=bool(where)))
+        return
     # `solid/` is what Plasma asks for when a panel is set to opaque.
     for where in ("", "solid/"):
         write(f"{base}/{where}dialogs/background.svg", plasma_frame(4))
@@ -306,10 +404,6 @@ def plasma_style():
 
 
 # --- Window decoration -------------------------------------------------------
-
-PAD, TITLE, EDGE_Y, EDGE_X, BUTTON = 22, 20, 4, 6, 18
-BAR = EDGE_Y + TITLE + EDGE_Y
-
 
 def deco_frame(prefix, fill, line, glow, ox):
     b, m = 1, 32
@@ -340,6 +434,65 @@ def deco_frame(prefix, fill, line, glow, ox):
     return "".join(parts)
 
 
+def shaped_deco(prefix, active, ox, oy):
+    """A window frame drawn from the theme's SHAPE. The shadow is part of the same tiles."""
+    corners = corners_of(SHAPE["window_corner"] if "window_corner" in SHAPE else SHAPE["corner"])
+    fill, rows = (BAR_FILL, SHAPE["window"]) if active else (BAR_FILL_DIM, SHAPE["window_dim"])
+    plain = lambda color, opacity=1: f'fill="{globals().get(color, color)}" fill-opacity="{opacity:g}"'
+    lines = [(near, far, plain(color, opacity)) for near, far, color, opacity in rows]
+    curve, m = max(size for _, size in corners.values()), 32
+    how, reach, *more = SHAPE["shadow"]
+    arm = brackets("", plain)[0]
+    side = max(curve, SIDE, arm, reach if how == "hard" else 0)      # Wider than the border: the window covers the rest.
+    foot = max(FOOT, curve, arm)
+    parts = []
+    for name in ("topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright"):
+        up, down, west, east = "top" in name, "bottom" in name, "left" in name, "right" in name
+        w, h = (side if west or east else m), (BAR if up else foot if down else m)
+        dx, dy = (PAD if west else 0), (PAD if up else 0)
+        full_w, full_h = w + (PAD if west or east else 0), h + (PAD if up or down else 0)
+        out = rect(0, 0, full_w, full_h, CLEAR)
+        if name != "center" and how == "soft":
+            for shade in ("dark", "glow") if active and "glow" in SHAPE else ("dark",):
+                shade_of = lambda key: f'fill="url(#{shade}-{key})"'
+                if (up or down) and (west or east):
+                    size = PAD + curve
+                    x, y = (0 if west else full_w - size), (0 if up else full_h - size)
+                    out += f'<g transform="translate({x},{y})">{rect(0, 0, size, size, shade_of(name))}</g>'
+                    out += f'<g transform="translate({0 if west else w},{size if up else 0})">{rect(0, 0, PAD, full_h - size, shade_of("left" if west else "right"))}</g>' if full_h > size else ""
+                    out += f'<g transform="translate({size if west else 0},{0 if up else h})">{rect(0, 0, full_w - size, PAD, shade_of("top" if up else "bottom"))}</g>' if full_w > size else ""
+                else:
+                    out += f'<g transform="translate({w if east else 0},{h if down else 0})">{rect(0, 0, full_w if up or down else PAD, full_h if west or east else PAD, shade_of(name))}</g>'
+        elif name != "center":
+            ink = plain(more[0] if active else more[1])
+            if east:
+                out += rect(w, dy + (reach if up else 0), reach, h + (reach if down else 0) - (reach if up else 0), ink)
+            if down:
+                out += rect(dx + (reach if west else 0), h, w - (reach if west else 0), reach, ink)
+        face = plain(fill if up else SHAPE.get("body", fill))
+        inner = shapes.tile(name, corners, w, h, face, lines + (brackets(name, plain)[1] if active else []))
+        if up and "rule" in SHAPE:
+            thick, color, opacity = SHAPE["rule"]
+            inset = SIDE if west or east else 0
+            inner += rect(inset if west else 0, BAR - thick, w - inset, thick, plain(color if active else "LINE_DIM", opacity))
+        parts.append(group(f"{prefix}-{name}", ox + (PAD + side + m if east else 0 if west else PAD + side), oy + (0 if up else PAD + BAR + m if down else PAD + BAR),
+                           out + f'<g transform="translate({dx},{dy})">{inner}</g>'))
+    return "".join(parts)
+
+
+def shaped_deco_svg():
+    body = shaped_deco("decoration", True, 0, 0) + shaped_deco("decoration-inactive", False, 220, 0)
+    for at, (name, fill) in enumerate((("maximized", BAR_FILL), ("maximized-inactive", BAR_FILL_DIM))):
+        body += group(f"decoration-{name}-center", at * 40, 260, rect(0, 0, 32, 32, f'fill="{fill}"'))
+    corners = corners_of(SHAPE["window_corner"] if "window_corner" in SHAPE else SHAPE["corner"])
+    curve, defs = max(size for _, size in corners.values()), ""
+    if SHAPE["shadow"][0] == "soft":
+        defs = shapes.falloff("dark", "#000000", SHAPE["shadow"][2], PAD, curve, False)
+        if "glow" in SHAPE:
+            defs += shapes.falloff("glow", globals()[SHAPE["glow"][0]], SHAPE["glow"][1], PAD, curve, False)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300"><defs>{defs}</defs>{body}</svg>\n'
+
+
 def decoration_svg():
     body = deco_frame("decoration", PANEL, LINE, True, 0) + deco_frame("decoration-inactive", CARD, LINE_DIM, False, 120)
     body += group("decoration-maximized-center", 0, 160, rect(0, 0, 32, 32, f'fill="{PANEL}"'))
@@ -363,7 +516,28 @@ GLYPHS = {
 }
 
 
+def shaped_button_svg(kind):
+    """The theme says how each state looks: (glyph, face, edge), with None for nothing there."""
+    parts = []
+    states = ("active", "inactive", "hover", "hover-inactive", "pressed", "pressed-inactive", "deactivated", "deactivated-inactive")
+    looks = SHAPE["buttons"](SimpleNamespace(**globals()), kind)
+    for at, state in enumerate(states):
+        ink, face, edge = looks[state] if state in looks else looks[state.removesuffix("-inactive")]
+        out, corner, thick = rect(0, 0, BUTTON, BUTTON, CLEAR), SHAPE["button_corner"], SHAPE.get("button_line", 1)
+        if face:
+            out += f'<path d="{shapes.outline(corner, BUTTON, BUTTON)}" fill="{face}"/>'
+        if edge:
+            out += f'<path d="{shapes.outline(corner, BUTTON, BUTTON)}{shapes.outline(corner, BUTTON, BUTTON, thick)}" fill="{edge}" fill-rule="evenodd"/>'
+        if ink:
+            shift = (BUTTON - 18) / 2
+            out += f'<path transform="translate({shift:g},{shift:g})" d="{GLYPHS[kind]}" fill="none" stroke="{ink}" stroke-width="{SHAPE.get("glyph", 1.4)}" stroke-linecap="square"/>'
+        parts.append(group(f"{state}-center", at * (BUTTON + 6), 0, out))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{8 * (BUTTON + 6)}" height="{BUTTON}" viewBox="0 0 {8 * (BUTTON + 6)} {BUTTON}">{"".join(parts)}</svg>\n'
+
+
 def button_svg(kind):
+    if SHAPE:
+        return shaped_button_svg(kind)
     hot = DANGER if kind == "close" else ACCENT
     looks = {  # state: (glyph, block behind it)
         "active": (TEXT2, None), "inactive": (mix(CARD, MUTED, 0.75), None),
@@ -380,37 +554,38 @@ def button_svg(kind):
 
 def window_decoration():
     base = f"aurorae/themes/{ID}"
-    write(f"{base}/decoration.svg", decoration_svg())
+    write(f"{base}/decoration.svg", shaped_deco_svg() if SHAPE else decoration_svg())
+    about = ABOUT or f"{HUE} title bar with reverse video buttons"
     for kind in GLYPHS:
         write(f"{base}/{kind}.svg", button_svg(kind))
     write(f"{base}/metadata.desktop", f"""[Desktop Entry]
 Name={NAME}
-Comment={HUE} title bar with reverse video buttons
+Comment={about}
 X-KDE-PluginInfo-Author=coluracetam
 X-KDE-PluginInfo-Name={ID}
 X-KDE-PluginInfo-Version=1.0
 X-KDE-PluginInfo-License=MIT
 """)
-    write_json(f"{base}/metadata.json", plugin("KWin/Aurorae", f"{HUE} title bar with reverse video buttons"))
+    write_json(f"{base}/metadata.json", plugin("KWin/Aurorae", about))
     write(f"{base}/{ID}rc", f"""[General]
-ActiveTextColor={csv(TEXT)},255
-InactiveTextColor={csv(MUTED)},255
+ActiveTextColor={csv(BAR_INK)},255
+InactiveTextColor={csv(BAR_INK_DIM)},255
 Animation=0
 LeftButtons=M
 RightButtons=IAX
 Shadow=true
-TitleAlignment=Center
+TitleAlignment={ALIGN}
 TitleVerticalAlignment=Center
 UseTextShadow=false
 
 [Layout]
-BorderBottom=1
-BorderLeft=1
-BorderRight=1
+BorderBottom={FOOT}
+BorderLeft={SIDE}
+BorderRight={SIDE}
 ButtonHeight={BUTTON}
 ButtonWidth={BUTTON}
-ButtonMarginTop=1
-ButtonSpacing=4
+ButtonMarginTop={(TITLE - BUTTON) // 2}
+ButtonSpacing={GAP}
 ExplicitButtonSpacer=8
 PaddingBottom={PAD}
 PaddingLeft={PAD}
@@ -501,7 +676,7 @@ def editor():
 
 # --- Wallpaper ---------------------------------------------------------------
 
-def wallpaper(width=3840, height=2160):
+def hills(width, height):
     """Hills and a moon drawn in terminal characters, over faint scanlines."""
     size = 26
     cell_w, cell_h = size * 0.602, 30
@@ -563,7 +738,7 @@ def wallpaper(width=3840, height=2160):
                 text.append(f'<text xml:space="preserve" x="0" y="{(row + 0.8) * cell_h:.1f}">{escape(line)}</text>')
         text.append("</g>")
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{PAGE}"/><stop offset="0.6" stop-color="{mix(PAGE, ACCENT, 0.045)}"/><stop offset="1" stop-color="{PAGE}"/></linearGradient>
 <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="{width * x}" cy="{height * y}" r="{height * 0.5}"><stop offset="0" stop-color="{ACCENT}" stop-opacity="0.10"/><stop offset="0.4" stop-color="{ACCENT}" stop-opacity="0.035"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>
@@ -573,12 +748,20 @@ def wallpaper(width=3840, height=2160):
 <g font-family="{MONO}" font-size="{size}">{''.join(text)}</g>
 <rect width="100%" height="100%" fill="url(#scan)"/>
 </svg>"""
+
+
+def wallpaper(draw, width=3840, height=2160):
     base = OUT / f"wallpapers/{ID}"
     (base / "contents/images").mkdir(parents=True, exist_ok=True)
-    source = HERE / f"{ID}.svg"
-    source.write_text(svg)
-    subprocess.run(["rsvg-convert", "-o", str(base / f"contents/images/{width}x{height}.png"), str(source)], check=True)
-    subprocess.run(["magick", str(base / f"contents/images/{width}x{height}.png"), "-resize", "500x", "-strip", "-define", "png:exclude-chunks=date,time", str(base / "contents/screenshot.png")], check=True)
+    source, picture = HERE / f"{ID}.svg", base / f"contents/images/{width}x{height}.{PICTURE}"
+    source.write_text(draw(SimpleNamespace(**globals()), width, height) if draw else hills(width, height))
+    if PICTURE == "png":
+        subprocess.run(["rsvg-convert", "-o", str(picture), str(source)], check=True)
+    else:
+        # A little grain, always the same, so that dark gradients don't show steps.
+        drawn = subprocess.run(["rsvg-convert", str(source)], check=True, capture_output=True).stdout
+        subprocess.run(["magick", "png:-", "-seed", "7", "-attenuate", "0.12", "+noise", "Gaussian", "-strip", "-quality", "92", str(picture)], input=drawn, check=True)
+    subprocess.run(["magick", str(picture), "-resize", "500x", "-strip", "-define", "png:exclude-chunks=date,time", str(base / "contents/screenshot.png")], check=True)
     source.unlink()
     write_json(f"wallpapers/{ID}/metadata.json", {"KPlugin": {"Authors": [{"Name": "coluracetam"}], "Id": ID, "License": "MIT", "Name": NAME}})
 
@@ -587,21 +770,21 @@ def wallpaper(width=3840, height=2160):
 
 def global_theme():
     base = f"plasma/look-and-feel/{ID}"
-    body, small = font(10), font(8)
-    write_json(f"{base}/metadata.json", plugin("Plasma/LookAndFeel", f"{HUE}, monospaced", "Global Themes"))
+    body, small, fixed, title = font(10, FONT), font(8, FONT), font(10), font(10, TITLE_FONT, TITLE_WEIGHT)
+    write_json(f"{base}/metadata.json", plugin("Plasma/LookAndFeel", ABOUT or f"{HUE}, monospaced", "Global Themes"))
     write(f"{base}/contents/defaults", f"""[kdeglobals][KDE]
 widgetStyle=Breeze
 
 [kdeglobals][General]
 ColorScheme={ID}
 font={body}
-fixed={body}
+fixed={fixed}
 menuFont={body}
 toolBarFont={body}
 smallestReadableFont={small}
 
 [kdeglobals][WM]
-activeFont={body}
+activeFont={title}
 
 [kdeglobals][Icons]
 Theme=breeze-dark
@@ -644,12 +827,18 @@ def build(theme):
     window_decoration()
     konsole()
     editor()
-    wallpaper()
+    wallpaper(theme.get("wallpaper"))
     global_theme()
 
 
 if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True)
-    for one in THEMES:
-        build(one)
+    # Side by side, because drawing a wallpaper is slow. Forked, so that each has a palette of its own.
+    jobs = [multiprocessing.get_context("fork").Process(target=build, args=(one,)) for one in THEMES]
+    for job in jobs:
+        job.start()
+    for job in jobs:
+        job.join()
+    if any(job.exitcode for job in jobs):
+        raise SystemExit("A theme did not build")
     print("Built", sum(1 for p in OUT.rglob("*") if p.is_file()), "files in", OUT.name)
