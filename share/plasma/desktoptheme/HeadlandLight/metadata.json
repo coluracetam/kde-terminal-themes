@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Soft white surfaces, round buttons on the left and a coast by day",
+        "EnabledByDefault": true,
+        "Id": "HeadlandLight",
+        "License": "MIT",
+        "Name": "Headland Light",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    },
+    "X-Plasma-API": "5.0"
+}

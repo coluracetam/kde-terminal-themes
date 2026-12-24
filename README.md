@@ -1,6 +1,14 @@
 # KDE themes
 
-Dark themes for the whole KDE Plasma desktop, each with its own colors, shapes and wallpaper. **Green Terminal** and **Blue Terminal** are the desktop versions of Green Terminal and Night Sky from [dark-themes](https://github.com/coluracetam/dark-themes), a set of themes for Claude Code.
+Themes for the whole KDE Plasma desktop, each with its own colors, shapes and wallpaper. **Green Terminal** and **Blue Terminal** are the desktop versions of Green Terminal and Night Sky from [dark-themes](https://github.com/coluracetam/dark-themes), a set of themes for Claude Code.
+
+### Headland Light and Headland Dark
+
+A light and dark pair inspired by macOS: soft surfaces, round colored buttons and one coast by day and by night. With a [menu bar and dock](#menu-bar-and-dock).
+
+![Headland Light: a text editor and a terminal between a menu bar and a dock, over layered hills in blue and peach under a pale sun](previews/HeadlandLight/fullscreenpreview.jpg)
+
+![Headland Dark: the same desktop in graphite, with the hills in deep blue and violet under a low moon](previews/HeadlandDark/fullscreenpreview.jpg)
 
 ### Night Train
 
@@ -42,6 +50,7 @@ Loud flat colors on plum, with thick outlines and hard shadows.
 | --- | --- |
 | Colors | One palette for every app, with text you can read on every surface |
 | Plasma style | The shape of the panel and popups |
+| Layout | A menu bar and a dock, only in the themes that say so, and only if you ask for it |
 | Window frames | Title bars, buttons, borders and shadows |
 | Fonts | Hack for everything in the terminal themes, Hack for code only in the others |
 | Wallpaper | Drawn for the theme, at 3840 × 2160 |
@@ -54,7 +63,8 @@ Icons and the cursor stay Breeze. The lock screen and login screen are not theme
 
 - KDE Plasma 6. Made and tested on Plasma 6.8.
 - The Hack font: `ttf-hack` on Arch, `fonts-hack` on Debian and Ubuntu.
-- The Noto fonts, for all but the terminal themes: `noto-fonts` on Arch, `fonts-noto-core` on Debian and Ubuntu.
+- The Noto fonts, for Night Train, Frost, Mission Control and Block Party: `noto-fonts` on Arch, `fonts-noto-core` on Debian and Ubuntu.
+- The Adwaita Sans font, for the themes with a dock: `adwaita-fonts` on Arch, `fonts-adwaita-sans` on Debian and Ubuntu.
 - Aurorae, for the window frames. Some distributions package it separately, as `aurorae`.
 
 ## Install
@@ -82,9 +92,29 @@ For Konsole, choose the profile with the theme's name in its settings.
 
 If window titles keep their old font after the first switch, log out and back in.
 
+### Menu bar and dock
+
+Some themes come with a layout as well: a menu bar on top, a dock at the bottom, and window buttons on the left. Without it they work with the panels you have.
+
+The layout **replaces your panels**, so save them first. Then ask for it with `--resetLayout`, putting the theme's name in place of `THEME`:
+
+```sh
+mkdir -p ~/panels-before
+cp ~/.config/plasma-org.kde.plasma.desktop-appletsrc ~/.config/plasmashellrc ~/panels-before/
+plasma-apply-lookandfeel -a THEME --resetLayout
+```
+
+To get your old panels back:
+
+```sh
+systemctl --user stop plasma-plasmashell
+cp ~/panels-before/* ~/.config/
+systemctl --user start plasma-plasmashell
+```
+
 ## Go back
 
-Plasma keeps a theme's fonts when you switch to one that doesn't set any, so each theme comes with a script that goes back to Breeze Dark and the default fonts:
+Plasma keeps a theme's fonts when you switch to one that doesn't set any, so each theme comes with a script that goes back to Breeze and the default fonts:
 
 ```sh
 sh ~/.local/share/plasma/look-and-feel/GreenTerminal/undo.sh
@@ -94,7 +124,7 @@ Add the path of a picture to set your wallpaper as well. To delete the themes af
 
 ## Change or add a theme
 
-Everything in `share` is written by `build.py`. The terminal palettes are at the top of that file, so for another color add an entry to `THEMES` there. A theme with its own shapes and wallpaper is a file in `themes`. After a change, run:
+Everything in `share` is written by `build.py`. The terminal palettes are at the top of that file, so for another color add an entry to `THEMES` there. A theme with its own shapes and wallpaper, or a light and dark pair, is a file in `themes`. After a change, run:
 
 ```sh
 python3 build.py

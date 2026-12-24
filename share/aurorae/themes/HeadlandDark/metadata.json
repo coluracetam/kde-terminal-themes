@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "KWin/Aurorae",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "",
+        "Description": "Graphite surfaces, round buttons on the left and a coast at dusk",
+        "EnabledByDefault": true,
+        "Id": "HeadlandDark",
+        "License": "MIT",
+        "Name": "Headland Dark",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    }
+}
