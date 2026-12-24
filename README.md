@@ -2,6 +2,12 @@
 
 Dark themes for the whole KDE Plasma desktop, each with its own colors, shapes and wallpaper. **Green Terminal** and **Blue Terminal** are the desktop versions of Green Terminal and Night Sky from [dark-themes](https://github.com/coluracetam/dark-themes), a set of themes for Claude Code.
 
+### Night Train
+
+Carriage green with brass trim, serif window titles and warm lamplight around the active window.
+
+![Night Train: a text editor and a terminal over a wallpaper of a lit steam train crossing a viaduct by moonlight](previews/NightTrain/fullscreenpreview.jpg)
+
 ### Green Terminal
 
 ![Green Terminal: a text editor and a terminal over a wallpaper of a moon and hills drawn in green characters](previews/GreenTerminal/fullscreenpreview.jpg)

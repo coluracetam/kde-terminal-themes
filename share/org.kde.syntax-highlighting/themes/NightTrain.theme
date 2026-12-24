@@ -1,0 +1,173 @@
+{
+    "metadata": {
+        "copyright": [
+            "SPDX-FileCopyrightText: coluracetam"
+        ],
+        "license": "SPDX-License-Identifier: MIT",
+        "name": "Night Train",
+        "revision": 1
+    },
+    "editor-colors": {
+        "BackgroundColor": "#0b1a15",
+        "CodeFolding": "#31341f",
+        "BracketMatching": "#4e4827",
+        "CurrentLine": "#153026",
+        "IconBorder": "#0f231c",
+        "IndentationLine": "#2c311e",
+        "LineNumbers": "#85826b",
+        "CurrentLineNumber": "#f1e6cb",
+        "MarkBookmark": "#8ec6d6",
+        "MarkBreakpointActive": "#f5967f",
+        "MarkBreakpointReached": "#f2bd63",
+        "MarkBreakpointDisabled": "#e59a68",
+        "MarkExecution": "#b9af90",
+        "MarkWarning": "#f2bd63",
+        "MarkError": "#f5967f",
+        "ModifiedLines": "#f2bd63",
+        "SavedLines": "#93cf8d",
+        "ReplaceHighlight": "#694c3f",
+        "SearchHighlight": "#635833",
+        "Separator": "#393a22",
+        "SpellChecking": "#f5967f",
+        "TabMarker": "#393a22",
+        "TemplateBackground": "#0f231c",
+        "TemplatePlaceholder": "#1b3b2f",
+        "TemplateFocusedPlaceholder": "#353720",
+        "TemplateReadOnlyPlaceholder": "#153026",
+        "TextSelection": "#4a4626",
+        "WordWrapMarker": "#393a22"
+    },
+    "text-styles": {
+        "Normal": {
+            "text-color": "#f1e6cb",
+            "selected-text-color": "#f7eed7"
+        },
+        "Keyword": {
+            "text-color": "#dcab4e",
+            "selected-text-color": "#ecce92",
+            "bold": true
+        },
+        "Function": {
+            "text-color": "#f0d9a0",
+            "selected-text-color": "#f7e7c0"
+        },
+        "Variable": {
+            "text-color": "#f1e6cb",
+            "selected-text-color": "#f7eed7"
+        },
+        "ControlFlow": {
+            "text-color": "#dcab4e",
+            "selected-text-color": "#ecce92",
+            "bold": true
+        },
+        "Operator": {
+            "text-color": "#d2c39f",
+            "selected-text-color": "#e6dbbf"
+        },
+        "BuiltIn": {
+            "text-color": "#8ec6d6",
+            "selected-text-color": "#c1dcdd"
+        },
+        "Extension": {
+            "text-color": "#8ec6d6",
+            "selected-text-color": "#c1dcdd"
+        },
+        "Preprocessor": {
+            "text-color": "#e59a68",
+            "selected-text-color": "#f1c4a1"
+        },
+        "Attribute": {
+            "text-color": "#8ec6d6",
+            "selected-text-color": "#c1dcdd"
+        },
+        "Char": {
+            "text-color": "#f2bd63",
+            "selected-text-color": "#f8d89e"
+        },
+        "SpecialChar": {
+            "text-color": "#e59a68",
+            "selected-text-color": "#f1c4a1"
+        },
+        "String": {
+            "text-color": "#f2bd63",
+            "selected-text-color": "#f8d89e"
+        },
+        "VerbatimString": {
+            "text-color": "#f2bd63",
+            "selected-text-color": "#f8d89e"
+        },
+        "SpecialString": {
+            "text-color": "#e59a68",
+            "selected-text-color": "#f1c4a1"
+        },
+        "Import": {
+            "text-color": "#dcab4e",
+            "selected-text-color": "#ecce92"
+        },
+        "DataType": {
+            "text-color": "#8ec6d6",
+            "selected-text-color": "#c1dcdd"
+        },
+        "DecVal": {
+            "text-color": "#e59a68",
+            "selected-text-color": "#f1c4a1"
+        },
+        "BaseN": {
+            "text-color": "#e59a68",
+            "selected-text-color": "#f1c4a1"
+        },
+        "Float": {
+            "text-color": "#e59a68",
+            "selected-text-color": "#f1c4a1"
+        },
+        "Constant": {
+            "text-color": "#e59a68",
+            "selected-text-color": "#f1c4a1",
+            "bold": true
+        },
+        "Comment": {
+            "text-color": "#b9af90",
+            "selected-text-color": "#d8d0b7",
+            "italic": true
+        },
+        "Documentation": {
+            "text-color": "#b9af90",
+            "selected-text-color": "#d8d0b7"
+        },
+        "Annotation": {
+            "text-color": "#d2c39f",
+            "selected-text-color": "#e6dbbf"
+        },
+        "CommentVar": {
+            "text-color": "#d2c39f",
+            "selected-text-color": "#e6dbbf"
+        },
+        "RegionMarker": {
+            "text-color": "#8ec6d6",
+            "selected-text-color": "#c1dcdd",
+            "background-color": "#153026"
+        },
+        "Information": {
+            "text-color": "#f2bd63",
+            "selected-text-color": "#f8d89e"
+        },
+        "Warning": {
+            "text-color": "#f2bd63",
+            "selected-text-color": "#f8d89e"
+        },
+        "Alert": {
+            "text-color": "#f5967f",
+            "selected-text-color": "#fac2ad",
+            "bold": true
+        },
+        "Others": {
+            "text-color": "#d2c39f",
+            "selected-text-color": "#e6dbbf"
+        },
+        "Error": {
+            "text-color": "#f5967f",
+            "selected-text-color": "#fac2ad",
+            "underline": true
+        }
+    }
+}
