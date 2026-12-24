@@ -2,6 +2,14 @@
 
 Themes for the whole KDE Plasma desktop, each with its own colors, shapes and wallpaper. **Green Terminal** and **Blue Terminal** are the desktop versions of Green Terminal and Night Sky from [dark-themes](https://github.com/coluracetam/dark-themes), a set of themes for Claude Code.
 
+### Headland Light and Headland Dark
+
+A light and dark pair inspired by macOS: soft surfaces, round colored buttons and one coast by day and by night. With a [menu bar and dock](#menu-bar-and-dock).
+
+![Headland Light: a text editor and a terminal between a menu bar and a dock, over layered hills in blue and peach under a pale sun](previews/HeadlandLight/fullscreenpreview.jpg)
+
+![Headland Dark: the same desktop in graphite, with the hills in deep blue and violet under a low moon](previews/HeadlandDark/fullscreenpreview.jpg)
+
 ### Night Train
 
 Carriage green with brass trim, serif window titles and warm lamplight around the active window.

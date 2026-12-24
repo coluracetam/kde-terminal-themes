@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Id": "HeadlandDark",
+        "License": "MIT",
+        "Name": "Headland Dark"
+    }
+}

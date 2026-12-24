@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "coluracetam"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Graphite surfaces, round buttons on the left and a coast at dusk",
+        "EnabledByDefault": true,
+        "Id": "HeadlandDark",
+        "License": "MIT",
+        "Name": "Headland Dark",
+        "Version": "1.0",
+        "Website": "https://github.com/coluracetam/kde-terminal-themes"
+    },
+    "X-Plasma-API": "5.0"
+}
